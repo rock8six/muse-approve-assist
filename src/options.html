@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Muse Approve Assist - 設定</title>
+<style>
+  body { font-family: sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; font-size: 14px; color: #222; line-height: 1.6; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 28px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .warn { background: #fff4e5; border: 1px solid #e0a800; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; font-size: 13px; }
+  th { background: #f6f6f6; }
+  input[type="text"], input[type="number"] { padding: 6px; font-size: 13px; }
+  input[type="text"] { width: 220px; }
+  button { cursor: pointer; padding: 6px 12px; }
+  .form-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  ul.log { list-style: none; padding: 0; font-size: 12.5px; }
+  ul.log li { border-top: 1px solid #eee; padding: 5px 0; }
+  ul.log .summary { display: block; color: #444; word-break: break-all; }
+  .status-box { background: #f6f6f6; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+  .empty { color: #888; }
+</style>
+</head>
+<body>
+  <h1>Muse Approve Assist - 設定</h1>
+  <div class="warn">
+    これは Meta 公式ではない非公式ツールです。自動承認は「人間の確認を手放す」行為です。
+    許可リストに載せたカードだけが自動承認の対象になります。
+    購入・決済・送信・投稿・削除・パスワード／認証情報に該当するカードは、リストに載せても絶対に自動承認されません。
+    「常に許可」は絶対に押しません。
+  </div>
+
+  <h2>現在の状態</h2>
+  <div class="status-box" id="status">読み込み中…</div>
+
+  <h2>許可リスト</h2>
+  <p>
+    ホスト名とキーワードの組で指定します。ホスト名は完全一致またはそのサブドメインに一致します。
+    キーワードを指定すると、カードの文面にその語を含む場合だけ一致します。
+    どちらか片方だけでも指定できます（両方空の行は無効です）。
+  </p>
+  <table>
+    <thead>
+      <tr><th>ホスト名</th><th>キーワード</th><th></th></tr>
+    </thead>
+    <tbody id="allowlist-body"></tbody>
+  </table>
+  <div class="form-row">
+    <input type="text" id="new-host" placeholder="ホスト名（例: example.com）">
+    <input type="text" id="new-keyword" placeholder="キーワード（任意）">
+    <button id="add-entry">追加</button>
+  </div>
+
+  <h2>1時間あたりの自動承認上限</h2>
+  <div class="form-row">
+    <input type="number" id="hourly-limit" min="0" max="1000" style="width:90px;">
+    <span>件（超過したら自動承認を止め、ログに残します）</span>
+    <button id="save-limit">保存</button>
+  </div>
+
+  <h2>自動承認スイッチ</h2>
+  <div class="form-row">
+    <label><input type="checkbox" id="enabled"> 自動承認を有効にする</label>
+  </div>
+
+  <h2>ログ</h2>
+  <div class="form-row">
+    <button id="clear-log">ログを消去</button>
+  </div>
+  <ul class="log" id="log"></ul>
+
+  <script src="options.js"></script>
+</body>
+</html>

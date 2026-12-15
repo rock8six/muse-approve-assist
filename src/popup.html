@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Muse Approve Assist</title>
+<style>
+  body { font-family: sans-serif; width: 340px; margin: 0; padding: 12px; font-size: 13px; color: #222; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  .warn { background: #fff4e5; border: 1px solid #e0a800; border-radius: 6px; padding: 6px 8px; font-size: 12px; margin-bottom: 10px; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
+  .status { font-size: 12px; color: #555; }
+  ul.log { list-style: none; margin: 8px 0 0; padding: 0; max-height: 220px; overflow-y: auto; }
+  ul.log li { border-top: 1px solid #eee; padding: 5px 0; font-size: 12px; }
+  ul.log .result-approved { color: #0a7d2c; font-weight: bold; }
+  ul.log .result-skipped, ul.log .result-no_allow_once_button, ul.log .result-card_gone { color: #888; }
+  ul.log .time { color: #999; }
+  ul.log .summary { display: block; color: #444; word-break: break-all; }
+  button { cursor: pointer; }
+  .footer { margin-top: 10px; text-align: right; }
+  /* トグルスイッチ */
+  .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #ccc; border-radius: 24px; transition: 0.2s; }
+  .slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  .switch input:checked + .slider { background: #0a7d2c; }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+</style>
+</head>
+<body>
+  <h1>Muse Approve Assist</h1>
+  <div class="warn">非公式ツールです。自動承認は「人間の確認を手放す」行為です。許可リストに載せたものだけが対象です。</div>
+
+  <div class="row">
+    <span>自動承認</span>
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="status" id="status">読み込み中…</div>
+
+  <h2 style="font-size:13px;margin:12px 0 4px;">最近の記録</h2>
+  <ul class="log" id="log"></ul>
+
+  <div class="footer">
+    <button id="open-options">設定を開く</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
