@@ -2,6 +2,8 @@
 
 muse.ai の承認カードを、**自分で設定した許可リストに載ったものだけ**自動で承認する Chrome 拡張機能です。
 
+紹介ページ：[狼Museニュース「編集部の道具箱」― Muse Approve Assist](https://ookami-muse-news.pages.dev/tool-muse-approve-assist.html)（開発元：狼Muse編集部）
+
 ## これは公式ツールではありません
 
 これは Meta 公式のツールではなく、非公式の個人製ツールです。muse.ai とは関係のない第三者が作ったものです。
